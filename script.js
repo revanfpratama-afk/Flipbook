@@ -1413,6 +1413,7 @@ function build(){
   fit();
   cur=mode==='single'?pos:Math.floor(pos/2);
   update();
+  clearTimeout(hideT);showOnly();
 }
 function fit(){
   nodes.forEach(d=>{
@@ -1421,8 +1422,11 @@ function fit(){
     while(d.scrollHeight>d.clientHeight+2&&f>.74){f-=.03;d.style.fontSize=`calc(var(--pw)/25*${f.toFixed(2)})`;}
   });
 }
+let hideT;
+function showOnly(){leaves.forEach((l,i)=>{l.style.visibility=i===cur?'visible':'hidden';});}
 function update(){
-  leaves.forEach((l,i)=>{l.classList.toggle('flipped',i<cur);l.classList.toggle('near',i===cur-1||i===cur);l.style.zIndex=i<cur?i:n-i;});
+  leaves.forEach((l,i)=>{l.classList.toggle('flipped',i<cur);l.classList.toggle('near',i===cur-1||i===cur);l.style.zIndex=i<cur?i:n-i;l.style.visibility=Math.abs(i-cur)<=1?'visible':'hidden';});
+  clearTimeout(hideT);hideT=setTimeout(showOnly,900);
   let tx=0;
   if(mode==='spread'){if(cur===0)tx=-w/2;else if(cur===n)tx=w/2;}
   book.style.transform=`translateX(${tx}px)`;
