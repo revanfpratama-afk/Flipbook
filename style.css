@@ -29,7 +29,7 @@ header{text-align:center;padding:18px 16px 6px}
 header h1{font:800 clamp(1.2rem,3vw,1.7rem) Fraunces,Georgia,serif;margin:0}
 header p{margin:4px 0 10px;color:var(--muted);font-size:.9rem}
 .stage{perspective:2400px;padding:18px 0 10px;width:100%;display:flex;justify-content:center;touch-action:pan-y}
-#book{position:relative;height:calc(var(--pw)*1.34);transition:transform .8s cubic-bezier(.5,.1,.2,1)}
+#book{position:relative;height:calc(var(--pw)*var(--ar,1.34));transition:transform .8s cubic-bezier(.5,.1,.2,1)}
 .leaf{position:absolute;top:0;width:var(--pw);height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.5,.1,.2,1)}
 .spread .leaf{left:50%}
 .single .leaf{left:0}
@@ -281,3 +281,12 @@ header h1{background:linear-gradient(90deg,#0d9bc4,#8b6ff0,#e0508a,#e8772e,#0d9b
 /* halaman padat: huruf sedikit mengecil agar muat */
 .page.dense{font-size:calc(var(--pw)/25*.93)}
 .page.dense2{font-size:calc(var(--pw)/25*.87)}
+
+/* ukuran HP */
+@media (max-width:520px){
+  header{padding-top:8px}
+  header h1{font-size:1.35rem;margin:0}
+  header p{font-size:.78rem;margin:.2em 0 0}
+  .stage{padding-top:8px}
+  .prog{margin:-4px 0 12px}
+}
