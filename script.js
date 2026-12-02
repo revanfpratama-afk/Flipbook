@@ -1393,10 +1393,12 @@ const book=document.getElementById('book'),root=document.documentElement;
 let mode,leaves=[],cur=0,w=420,n=0;
 function build(){
   const pos=mode==='single'?cur:2*cur;
-  mode=innerWidth<820?'single':'spread';
-  const avail=Math.min(innerWidth,1200)-32;
-  w=mode==='spread'?Math.min(440,avail/2):Math.min(420,avail);
+  mode='single';
+  const avail=Math.min(innerWidth,1200)-20;
+  w=mode==='spread'?Math.min(440,avail/2):Math.min(430,avail);
   root.style.setProperty('--pw',w+'px');
+  const used=['header','.controls','.prog'].reduce((a,q)=>a+((document.querySelector(q)||{}).offsetHeight||0),0)+70;
+  root.style.setProperty('--ar',Math.max(1.34,Math.min(1.85,(innerHeight-used)/w)).toFixed(3));
   book.className=mode;
   book.style.width=(mode==='spread'?2*w:w)+'px';
   book.innerHTML='';leaves=[];
