@@ -1425,9 +1425,9 @@ function fit(){
 }
 let pref='spread';
 let hideT;
-function showOnly(){leaves.forEach((l,i)=>{l.style.visibility=i===cur?'visible':'hidden';});}
+function showOnly(){leaves.forEach((l,i)=>{l.style.visibility=(i===cur||(mode==='spread'&&i===cur-1))?'visible':'hidden';});}
 function update(){
-  leaves.forEach((l,i)=>{l.classList.toggle('flipped',i<cur);l.classList.toggle('near',i===cur-1||i===cur);l.style.zIndex=i<cur?i:n-i;l.style.visibility=Math.abs(i-cur)<=1?'visible':'hidden';});
+  leaves.forEach((l,i)=>{l.classList.toggle('flipped',i<cur);l.classList.toggle('near',i===cur-1||i===cur);l.style.zIndex=i<cur?i:n-i;l.style.visibility=(mode==='spread'?(i>=cur-2&&i<=cur+1):Math.abs(i-cur)<=1)?'visible':'hidden';});
   clearTimeout(hideT);hideT=setTimeout(showOnly,900);
   let tx=0;
   if(mode==='spread'){if(cur===0)tx=-w/2;else if(cur===n)tx=w/2;}
