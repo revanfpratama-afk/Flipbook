@@ -1393,12 +1393,13 @@ const book=document.getElementById('book'),root=document.documentElement;
 let mode,leaves=[],cur=0,w=420,n=0;
 function build(){
   const pos=mode==='single'?cur:2*cur;
-  mode='single';
+  mode=pref;
   const avail=Math.min(innerWidth,1200)-20;
-  w=mode==='spread'?Math.min(440,avail/2):Math.min(430,avail);
+  const used=['header','.controls','.prog','.mbtn'].reduce((a,q)=>a+((document.querySelector(q)||{}).offsetHeight||0),0)+70;
+  w=mode==='spread'?Math.max(170,Math.min(440,avail/2,(innerHeight-used)/1.1)):Math.min(430,avail);
   root.style.setProperty('--pw',w+'px');
-  const used=['header','.controls','.prog'].reduce((a,q)=>a+((document.querySelector(q)||{}).offsetHeight||0),0)+70;
-  root.style.setProperty('--ar',Math.max(1.34,Math.min(1.85,(innerHeight-used)/w)).toFixed(3));
+  root.style.setProperty('--ar',Math.max(mode==='spread'?1.1:1.34,Math.min(1.85,(innerHeight-used)/w)).toFixed(3));
+  const mb=document.getElementById('modebtn');if(mb)mb.textContent=mode==='spread'?'Ganti ke 1 halaman':'Ganti ke 2 halaman';
   book.className=mode;
   book.style.width=(mode==='spread'?2*w:w)+'px';
   book.innerHTML='';leaves=[];
@@ -1422,6 +1423,7 @@ function fit(){
     while(d.scrollHeight>d.clientHeight+2&&f>.74){f-=.03;d.style.fontSize=`calc(var(--pw)/25*${f.toFixed(2)})`;}
   });
 }
+let pref='spread';
 let hideT;
 function showOnly(){leaves.forEach((l,i)=>{l.style.visibility=i===cur?'visible':'hidden';});}
 function update(){
@@ -1448,6 +1450,7 @@ const go=d=>{cur=Math.max(0,Math.min(n,cur+d));update();};
 const goPage=p=>{cur=mode==='single'?p:Math.ceil(p/2);update();};
 document.getElementById('next').onclick=()=>go(1);
 document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('modebtn').onclick=()=>{pref=pref==='spread'?'single':'spread';build();};
 book.addEventListener('click',e=>{
   const b=e.target.closest('[data-go],[data-page]');if(!b)return;
   if(b.dataset.page)goPage(+b.dataset.page);
