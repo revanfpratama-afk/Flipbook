@@ -291,3 +291,8 @@ header h1{background:linear-gradient(90deg,#0d9bc4,#8b6ff0,#e0508a,#e8772e,#0d9b
   .prog{margin:-4px 0 12px}
 }
 
+
+/* tombol ganti 1/2 halaman */
+.mbtn{border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:.35em 1em;font:600 .8rem Figtree,sans-serif;cursor:pointer;margin-bottom:14px}
+.mbtn:hover{background:var(--accent);color:#fff}
+@media (max-height:520px){header{display:none}}
